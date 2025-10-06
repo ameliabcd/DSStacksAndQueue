@@ -18,7 +18,7 @@ public class ARQueue<T> implements QueueInterface<T>{
     }
     @Override
     public void enqueue(T item) {
-        if(bottom==-1)
+        if(bottom==-1) //when the array was empty
         {
             bottom=0;
             top=0;
@@ -27,11 +27,11 @@ public class ARQueue<T> implements QueueInterface<T>{
             return;
         }
 
-        if(this.size()==arr.length)
+        if(this.size()==arr.length) //when the size of the queue is bigger than array length, dynamic resizing
         {
             T[] newArr=(T[]) Array.newInstance(arr[0].getClass(),2*arr.length);
             int x=0;
-            if(top>=bottom)
+            if(top>=bottom) //the normal case
             {
                 for(int i=bottom;i<=top;i++)
                 {
@@ -41,24 +41,24 @@ public class ARQueue<T> implements QueueInterface<T>{
             }
             else //the wrapped around case
             {
-                for(int i=bottom;i<arr.length;i++)
+                for(int i=bottom;i<arr.length;i++) //the first half: bottom to end of the array
                 {
                     newArr[x]=arr[i];
                     x++;
                 }
-                for(int i=0;i<=top;i++)
+                for(int i=0;i<=top;i++) //the second half: 0 to top
                 {
                     newArr[x]=arr[i];
                     x++;
                 }
 
             }
-            top=this.size()-1;
+            top=this.size()-1; //update top
             bottom=0;
             arr=newArr;
         }
 
-        top=(top+1)%arr.length;
+        top=(top+1)%arr.length; //update top, including the wrapped around case
         arr[top]=item;
         size++;
 
@@ -66,7 +66,7 @@ public class ARQueue<T> implements QueueInterface<T>{
 
     @Override
     public T dequeue() {
-        if(this.isEmpty())
+        if(this.isEmpty()) //handle empty arrays
         {
 
             throw new EmptyQueueException();
@@ -87,7 +87,7 @@ public class ARQueue<T> implements QueueInterface<T>{
     }
 
     @Override
-    public T front() {
+    public T front() { //handle the edge case of empty arrays
         if(this.isEmpty())
             throw new EmptyQueueException();
         return arr[bottom];
